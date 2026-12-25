@@ -1,10 +1,14 @@
 # Foldertime
 
+**English** · [简体中文](./README.zh-CN.md)
+
 **A free, local Time Machine for any folder.**
 
 Snapshot any folder in one command, browse its history in your browser, see exactly what changed, and
 restore a file — or the whole folder — with one click. No Git, no cloud, no account, no subscription,
 no dependencies.
+
+> **中文简介** —— Foldertime 是任意文件夹的免费本地「时间机器」：`foldertime snap` 一条命令拍快照，`foldertime ui` 在浏览器里看时间线、对比任意两个版本、一键还原某个文件或整个文件夹。数据只存在文件夹旁的 `.foldertime/` 里，纯 Python 标准库、零第三方依赖、不联网、不要账号、不要订阅，MIT 开源。完整中文说明见 [README.zh-CN.md](./README.zh-CN.md)。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-dd5a2e)](LICENSE)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-1c1b18)
@@ -50,6 +54,26 @@ Foldertime takes the opposite approach: **one folder, zero setup, a visual timel
   read the diff of any version, compare any two moments, restore with one click.
 - Everything lives in a hidden `.foldertime/` folder next to your files. It never leaves your machine.
 - **Zero third-party dependencies.** Python 3.9+ standard library only. Linux, macOS, Windows.
+
+---
+
+## Who is it for
+
+- **Writers, students and researchers** — theses, drafts, reading notes, research folders: roll back to
+  yesterday's version instead of juggling `final_v3_really_final.docx`.
+- **Designers, editors and photographers** — PSDs, project files and Lightroom exports change every day;
+  Foldertime stores each version once by content hash and only adds what actually changed.
+- **Anyone who lives in Office documents** — decks, spreadsheets, contracts and proposals get a per-folder
+  safety net, so "can we go back to the previous version?" is one click instead of a redo.
+- **Developers and sysadmins** — `foldertime snap` before a refactor or a config change, restore in one
+  click if it goes wrong; a much lighter fit than Git for binaries and big folders.
+- **Privacy-minded people and air-gapped / intranet machines** — everything stays in the local
+  `.foldertime/` folder: no network, no account, no third-party dependencies.
+- **People who don't want a CLI** — `foldertime ui` opens a browser timeline: browse snapshots, read
+  diffs, restore with a click.
+
+**Not for**: whole-disk disaster recovery (use Time Machine, restic or borg), cross-device sync, or
+multi-user collaboration — Foldertime only cares about the history of *one folder*.
 
 ---
 
