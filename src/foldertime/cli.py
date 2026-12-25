@@ -176,7 +176,8 @@ def cmd_status(args) -> int:
         f"{STYLE.bold('Last snapshot')} {STYLE.cyan(last['id'])}  "
         f"{STYLE.dim(fmt_local(last['created_at']) + ' (' + human_age(last['created_at']) + ')')}"
     )
-    _p(f"               {STYLE.dim('\"' + last['message'] + '\"')}")
+    quoted_message = '"' + last["message"] + '"'
+    _p(f"               {STYLE.dim(quoted_message)}")
     _p(f"{STYLE.bold('Tracked')}       {plural(wd_counts_files(last), 'file')}, {human_size(last['total_size'])}")
     changes = wd["changes"]
     if not changes:

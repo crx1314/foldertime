@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -26,6 +27,39 @@ from .core import (
 from .util import is_probably_text
 
 UI_FILE = Path(__file__).with_name("ui.html")
+
+# ``mimetypes.guess_type`` consults the Windows registry, which maps e.g. .csv
+# to ``application/vnd.ms-excel``.  Pin the common text types so downloads get
+# the same Content-Type on every platform.
+_MIME_OVERRIDES = {
+    ".csv": "text/csv",
+    ".md": "text/markdown",
+    ".markdown": "text/markdown",
+    ".json": "application/json",
+    ".jsonl": "application/jsonl",
+    ".yaml": "application/yaml",
+    ".yml": "application/yaml",
+    ".toml": "text/plain",
+    ".ini": "text/plain",
+    ".cfg": "text/plain",
+    ".conf": "text/plain",
+    ".log": "text/plain",
+    ".py": "text/x-python",
+    ".js": "text/javascript",
+    ".ts": "text/plain",
+    ".tsx": "text/plain",
+    ".jsx": "text/plain",
+    ".sql": "text/plain",
+    ".webp": "image/webp",
+}
+
+
+def guess_mime(path: str) -> str:
+    """Return a platform-independent MIME type for a file path."""
+    ext = Path(path).suffix.lower()
+    if ext in _MIME_OVERRIDES:
+        return _MIME_OVERRIDES[ext]
+    return mimetypes.guess_type(path)[0] or "application/octet-stream"
 
 
 class NotFound(FoldertimeError):
@@ -231,7 +265,7 @@ def make_handler(repo: Repo):
                 raw = (qs.get("raw") or ["0"])[0] in ("1", "true")
                 rel_n, info, data = build_file(repo, sid, rel)
                 if raw:
-                    ctype = mimetypes.guess_type(rel_n)[0] or "application/octet-stream"
+                    ctype = guess_mime(rel_n)
                     ascii_name = "".join(ch if ch.isprintable() and ch not in '"\\;' and ord(ch) < 128 else "_" for ch in Path(rel_n).name)
                     cd = f"attachment; filename=\"{ascii_name or 'file'}\"; filename*=UTF-8''{quote(Path(rel_n).name)}"
                     return self._send(200, data, ctype, {"Content-Disposition": cd})
@@ -308,8 +342,16 @@ def make_handler(repo: Repo):
     return Handler
 
 
-def _make_server(repo: Repo, port: int) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(repo))
+class FoldertimeHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+    # On Windows SO_REUSEADDR lets a second socket bind a port that is already
+    # being listened on.  Disable it there so a busy port fails loudly instead
+    # of silently sharing the port.
+    allow_reuse_address = os.name != "nt"
+
+
+def _make_server(repo: Repo, port: int) -> FoldertimeHTTPServer:
+    server = FoldertimeHTTPServer(("127.0.0.1", port), make_handler(repo))
     server.daemon_threads = True
     return server
 

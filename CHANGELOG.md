@@ -4,6 +4,18 @@ All notable changes to Foldertime are documented in this file.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/), and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `foldertime log` no longer puts a backslash inside an f-string expression, so the CLI imports again on
+  Python 3.9–3.11 (that syntax is only valid from Python 3.12).
+- On Windows the local web server now refuses to bind a port that is already in use (`SO_REUSEADDR` is
+  disabled there), so `foldertime ui --port …` reports "already in use" instead of silently sharing the port.
+- Raw file downloads now use a small platform-independent MIME table for common text types (e.g. `.csv`
+  is served as `text/csv` everywhere instead of the Windows registry's `application/vnd.ms-excel`).
+- CI: Ubuntu jobs are pinned to `ubuntu-24.04` so the Python 3.9–3.11 toolchains are available.
+
 ## [0.1.0] — 2026-12-25
 
 The first public release. Foldertime is a free, local "Time Machine" for any folder.
