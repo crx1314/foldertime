@@ -15,7 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        # Ubuntu (Python 3.9–3.13) + Windows (oldest and newest supported).
+        # macOS is not in the matrix: macOS runners were not schedulable for
+        # this repository, and setup-python has no arm64 build for Python 3.9.
+        os: [ubuntu-24.04, windows-latest]
         python-version: ["3.9", "3.13"]
         include:
           - os: ubuntu-24.04

@@ -14,7 +14,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/), 
   disabled there), so `foldertime ui --port …` reports "already in use" instead of silently sharing the port.
 - Raw file downloads now use a small platform-independent MIME table for common text types (e.g. `.csv`
   is served as `text/csv` everywhere instead of the Windows registry's `application/vnd.ms-excel`).
-- CI: Ubuntu jobs are pinned to `ubuntu-24.04` so the Python 3.9–3.11 toolchains are available.
+- CI: Ubuntu jobs are pinned to `ubuntu-24.04` so the Python 3.9–3.11 toolchains are available; the
+  matrix now runs on Ubuntu (3.9–3.13) and Windows (3.9, 3.13).
 
 ## [0.1.0] — 2026-12-25
 
